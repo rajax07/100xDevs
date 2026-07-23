@@ -1,0 +1,4 @@
+##Learn about SWEbench
+
+//The lecture is about creating a mini version of SWE-bench called EasyBench, where you create a repository with a few commits and issues, then evaluate whether an AI can read the issue, modify the code, generate the correct patch, and pass the tests.
+
