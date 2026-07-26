@@ -1,0 +1,125 @@
+# Prisma 7 Setup with Bun
+# Initialize a Bun project
+bun init
+
+//Bun Initialize a new project by creating these files
+         my-project/
+        │── package.json
+        │── tsconfig.json      (if using TypeScript)
+        │── .gitignore
+        │── README.md
+        │── index.ts (or index.js)
+        │── bun.lock
+
+# Install Prisma
+bun add prisma
+
+# Install Prisma Client
+bun add @prisma/client
+
+# Initialize Prisma
+bunx prisma init
+//Prisma Creates;
+    │── prisma/
+    │   └── schema.prisma
+    │
+    ├── .env
+    ├── package.json
+    └── bun.lock
+
+# Add dev script in package.json
+  "Script": {
+    "dev": "bun index.ts"
+  }
+
+# Add Database_URL in .env file = "**********"
+  if you are using Neon.tech, you how to do it.
+
+# Define you model schema in schema.prisma below datasource db{} 
+  // model User {
+    
+  }
+
+  // migrate this using below command, It will create a User's table in your db.
+     bunx prisma migrate dev
+
+     // After that, It will ask for migration name, here i am initilizing so gave it.
+     // Prsima automatically generated the You could see the raw SQL data quiery in Prisma->migration->migration.sql 
+     // Now, you would able to see the User tabel in db (rows&column)
+     // If you want to add another column like city add it in your model schema then migrate it.
+     // Gave it a name like adding_city.
+
+
+# client : A file or program that contain logic to convert, prisma quieries to SQl quieries. 
+  bunx prisma generate  will generate prisma client
+
+#  In index.ts
+  //Step 1: Import Prisma client:
+  Prisma Client is a generated class that contains methods to perform database operations such as creating, reading, updating, and deleting records. It converts Prisma method calls into SQL queries, executes them on the database, and returns the results as JavaScript objects.
+
+    import { PrismaClient } from "./generated/prisma/client";
+
+  //Step 2: Import PrismaPg:
+     import { PrismaPg } from "@prisma/adapter-pg";
+
+     PrismaPg is a PostgreSQL adapter.
+     Connect Prisma Client to a PostgreSQL database.
+     Without this adapter, Prisma Client doesn't know how to communicate with PostgreSQL.
+
+  //Step 3: Create a Prisma Client:
+    const client = new PrismaClient({
+
+    Here you're creating an object.
+
+    //Step 4: Pass configuration:
+    ({
+    adapter: ...
+}
+     This object is called the configuration object.
+
+     You're telling Prisma:
+
+     "Use this adapter to communicate with the database."
+
+    // Step 5: Create the adapter
+       adapter: new PrismaPg({
+
+    Here you're creating a PostgreSQL adapter.
+
+    // Step 6: Connection string:
+     connectionString: process.env.DATABASE_URL!,
+       }),
+
+    process is a Node.js/Bun global object.
+    env contains environment variables.
+
+    Why !?
+    TypeScript says:
+    DATABASE_URL might be undefined.
+    The ! means: "I promise it exists."
+
+// Final: 
+    import { PrismaClient } from "./generated/prisma/client";
+    import { PrismaPg } from "@prisma/adapter-pg";
+
+    const client = new PrismaClient({
+        adapter: new PrismaPg({
+        connectionString: process.env.DATABASE_URL!,
+    }),
+});
+
+   Add seed.ts file in Prisma/seed.ts as well.
+    Explainations:
+    When you call client.user.findMany(), your application sends a request to the Prisma Client asking for all the records from the User table.
+    Prisma Client understands the methods you write in JavaScript or TypeScript, but the PostgreSQL database does not.
+    Therefore, Prisma Client converts your method call into an SQL query that the database can understand.
+    Once the SQL query is prepared, it is passed to the PostgreSQL adapter (PrismaPg). 
+    The adapter acts as a bridge between Prisma Client and the PostgreSQL database. 
+    It uses the connectionString from your .env file to establish a secure connection with the Neon PostgreSQL database. 
+    After the connection is established, the SQL query is sent to the database. PostgreSQL executes the query, 
+    searches the requested table, and retrieves the matching rows. 
+    These rows are then returned to the PostgreSQL adapter, which passes them back to Prisma Client. 
+    Prisma Client converts the database rows into JavaScript objects that match your Prisma models. 
+    Finally, these JavaScript objects are returned to your application. 
+    You can then access, display, or manipulate the returned data just like any other JavaScript object. 
+    This entire process happens automatically, allowing you to work with simple Prisma methods instead of writing SQL queries manually.

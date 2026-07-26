@@ -10,19 +10,47 @@
 
 
 // 2.
-const words = ["apple", "banana", "apple", "orange", "banana", "apple"];
+// const fruits = ["apple", "banana", "apple", "orange", "banana", "apple"];
 
-const count = {};
+// const count = {};
 
-for (let i = 0; i < words.length; i++) {
-  const word = words[i];
+// for(const fruit of fruits){ //
+//   if(count[fruit]){
+//     count[fruit]++; 
+//   }else{
+//     count[fruit] = 1;
+//   }
+// }
+// console.log(count);
 
-  if (count[word]) {
-    count[word]++;
-  } else {
-    count[word] = 1;
-  }
-}
 
-console.log(count);
+// 3.
+// const obj1 = { a: "x", b: "y", c: "z" };
+
+// const swapped = {};
+
+// for(const [keys, values] of Object.entries(obj1)){
+//   swapped[values] = keys;
+// }
+// console.log(swapped);
+
+
+// 4.
+
+// const obj1 = { a: 10, b: 50, c: 20 };
+
+// function largKey(obj1) {
+//   let largestKey = '';
+//   let largestValue = -Infinity; //Assume the largest value is the smallest possible number
+
+//   for (const [key, value] of Object.entries(obj1)) {
+//     if (value > largestValue) {
+//       largestValue = value;
+//       largestKey = key;
+//     }
+//   }
+
+//   return largestKey;
+// }
+// console.log(largKey(obj1));
 
